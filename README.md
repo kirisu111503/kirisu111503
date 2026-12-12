@@ -2,80 +2,84 @@
   <img src="assets/starfield-banner.svg" width="100%" alt="Starfield banner" />
 
   # Christian A. Isiderio
-  **Junior Computer Developer | Backend & Document Workflow Systems**
+  **Full-Stack Software Developer | Backend Systems & Applied Computer Vision**
 
   <a href="https://orcid.org/0009-0008-1709-7810"><img src="https://img.shields.io/badge/ORCID-0009--0008--1709--7810-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID"/></a>
   <a href="mailto:christian.isiderio101@gmail.com"><img src="https://img.shields.io/badge/Email-christian.isiderio101%40gmail.com-4281A4?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
   <a href="https://www.facebook.com/christ111503"><img src="https://img.shields.io/badge/Facebook-christ111503-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"/></a>
   <a href="https://discord.gg/TvurqA4C"><img src="https://img.shields.io/badge/Discord-christ111503-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"/></a>
 
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&size=16&pause=1500&color=4281A4&center=true&vCenter=true&width=760&lines=Backend+Workflows+%7C+Database-backed+Systems+%7C+Document+Automation;Node.js+%7C+TypeScript+%7C+NestJS+%7C+PostgreSQL;OCR-assisted+Extraction+%7C+LLM-assisted+Processing;Building+practical+software+systems+that+are+clear+and+maintainable" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&size=16&pause=1500&color=4281A4&center=true&vCenter=true&width=760&lines=Backend+Architecture+%7C+Relational+Databases+%7C+Automated+Pipelines;Node.js+%7C+TypeScript+%7C+NestJS+%7C+PostgreSQL+%7C+Prisma;Vue+3+%7C+Nuxt+3+%7C+React+%7C+Docker+%7C+Linux;Applied+Computer+Vision+%7C+PyTorch+%7C+Ultralytics+YOLO" alt="Typing SVG" />
 </div>
 
 ---
 
 ## About Me
 
-I am a junior computer developer focused on building practical software systems that are clear, maintainable, and useful. My work centers on backend workflows, database-backed applications, document-processing systems, and readable software architecture.
+I am a **Full-Stack Software Developer** specializing in back-end development and a Computer Science graduate from **Caraga State University** (Class of 2026). My work centers on designing relational database architectures, building secure RESTful services with Role-Based Access Control (RBAC), and automating document-processing pipelines for real operational use.
 
-I currently work on an anonymized software system for a **University Department**. Because some details may be confidential, I keep organization names, internal system names, source code, specifications, screenshots, and implementation details private. Publicly, I describe the work at a safe stack and responsibility level: TypeScript-based backend development, relational data workflows, OCR-assisted extraction, and LLM-assisted text interpretation.
+Alongside institutional software engineering, I have an academic research background in optimizing, evaluating, and auditing **Ultralytics YOLO** computer vision models under degraded visual conditions.
+
+> *Note on Institutional Work:* For my current university software engineering role, internal source code, proprietary schemas, credentials, and confidential specifications are kept private. Publicly, I share architectural patterns, stack capabilities, and non-confidential engineering outcomes.
 
 ## Current Focus
 
-- Backend feature development and system workflows
-- Relational database modeling and data access patterns
-- Document-processing workflows with OCR-assisted extraction
-- LLM-assisted text interpretation and structured output
-- Maintainable software practices for real operational use
+- **Backend Systems & APIs:** Modular NestJS / Node.js architectures, RESTful services, JWT auth, and dynamic RBAC
+- **Database Engineering:** Relational PostgreSQL schema design, Prisma ORM workflows, and query optimization
+- **Document & AI Pipelines:** Automated DOCX-to-PDF generation, OCR-assisted extraction, and LLM-assisted structured parsing
+- **Computer Vision Research:** Fine-tuning and robustness benchmarking for lightweight Ultralytics YOLO models (YOLOv5, YOLO11)
 
 ## Experience
 
-### Junior Computer Developer
-**University Department**  
+### Junior Computer Programmer (Contract of Service)
+**Caraga State University — College of Computing and Information Sciences (CCIS)**  
 `July 2026 - Present`
 
-- Developing backend features and system workflows using a TypeScript-based server framework.
-- Working with relational database access patterns for data modeling, persistence, and application data access.
-- Contributing to document-processing workflows involving OCR-assisted extraction and LLM-assisted text interpretation.
-- Keeping protected organization, system, source code, and implementation details anonymized.
+- Architected from scratch and maintained core backend services and relational **PostgreSQL** schemas (via **Prisma ORM**) supporting institutional governance and activity/financial tracking.
+- Engineered secure **RESTful APIs** featuring dynamic Role-Based Access Control (RBAC), Swagger/OpenAPI documentation, and automated **DOCX-to-PDF** reporting pipelines.
+- Collaborated on **Vue 3 / Nuxt 3 / Vuetify 3** frontend integration and automated CI/CD deployment workflows.
+- Conducted Alpha Testing, CHCI system validation, user training, and System Usability Scale (SUS) evaluations, contributing to **94% technical accomplishment** at the Q4 R&D assessment.
 
-### Extension Services Intern
-**CSU - CCIS Extension Services**  
+### Extension Services Intern (On-the-Job Training)
+**Caraga State University — CCIS Extension Services**  
 `February 2026 - April 2026`
 
-- Assisted with documentation, file organization, and administrative support for extension services activities.
-- Gained limited exposure to backend development concepts and the technical stack used by the team.
-- Supported related program materials and basic technical coordination tasks during the internship period.
+- Assisted with backend feature development, relational data modeling, technical documentation, and system coordination during the foundational build of an institutional extension information system.
+
+## Research & Technical Studies
+
+- **ExSIS: An AI-Assisted Information System for Extension Services Governance and Evidence-Based Reporting in a Philippine State University** *(Co-Author)*  
+  Submitted to the *18th International Conference on E-Education, E-Business, E-Management and E-Learning (IC4e 2027)*, December 2026 (Paper ID: EC1252 — Passed Phase 1; Currently in Phase 2 Review).
+- **Quantitative Robustness Audit of Fine-Tuned YOLOv5n and YOLO11n** *(Co-Researcher)*  
+  Curated and fine-tuned lightweight Ultralytics YOLO models for automated visual monitoring, establishing quantitative failure-point benchmarks under degraded visual conditions (low contrast, occlusion, and lighting shifts).
 
 ## Selected Projects
 
 ### StoryLine
-Personal story timeline and eBook planning app.
+Personal story timeline and eBook planning platform.
 
-- Built story planning workflows for timeline-based writing.
-- Worked with authentication-aware app flow, backend structure, and relational storage.
-- Stack: React, Vite, Tailwind CSS, Node.js, Express, PostgreSQL.
+- Built interactive story-planning workflows for timeline-based writing with authentication-aware routing and structured relational storage.
+- **Stack:** React, Vite, Tailwind CSS, Node.js, Express, PostgreSQL (deployed on Vercel & Render).
 
 ### Ping: Connection Linked
 Sci-fi mystery visual novel with a terminal-style interface.
 
-- Built an interactive visual novel experience with custom UI flow.
-- Used Python and Pygame for rendering, interaction, audio, and game behavior.
-- Added state persistence for player progress and story flow.
+- Built a standalone interactive desktop game featuring custom terminal UI rendering, state-driven narrative logic, audio integration, and save-state persistence.
+- **Stack:** Python, Pygame.
 
 ## Tech Stack & Tools
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=nodejs,ts,nestjs,express,postgres,prisma,react,tailwind,py,git,github,linux&theme=dark&perline=12" alt="Tech stack icons" />
+  <img src="https://skillicons.dev/icons?i=nodejs,ts,nestjs,express,postgres,prisma,vue,nuxtjs,react,py,pytorch,opencv,docker,git,github,linux&theme=dark&perline=8" alt="Tech stack icons" />
 </div>
 
 ### Capability Areas
 
-- **Backend:** Node.js, TypeScript, NestJS, Express, REST APIs
-- **Data:** PostgreSQL, Prisma, SQL, schema design
-- **Frontend:** React, JavaScript, Tailwind CSS, Vite
-- **OCR and AI:** OCR workflows, LLM-assisted processing, Python
-- **Workflow:** Git, GitHub, Postman, basic deployment and testing practices
+- **Backend & Architecture:** Node.js, TypeScript, NestJS, Express, RESTful APIs, RBAC, JWT, Swagger/OpenAPI, Automated DOCX-to-PDF Pipelines
+- **Databases & ORMs:** PostgreSQL, Prisma ORM, Relational Schema Design, Query Optimization
+- **Frontend & Dashboards:** Vue 3, Nuxt 3, Vuetify 3, React, JavaScript, Tailwind CSS, Vite
+- **AI, Computer Vision & OCR:** Python, PyTorch, Ultralytics YOLO (YOLOv5, YOLO11), OpenCV, Tesseract OCR, Robustness Benchmarking
+- **DevOps & Environment:** Git, GitHub, CI/CD Workflows, Docker, Linux (Ubuntu / WSL 2), Vercel, Render
 
 ## Education
 
