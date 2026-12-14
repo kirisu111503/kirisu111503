@@ -20,8 +20,6 @@ I am a **Full-Stack Software Developer** specializing in back-end development an
 
 Alongside institutional software engineering, I have an academic research background in optimizing, evaluating, and auditing **Ultralytics YOLO** computer vision models under degraded visual conditions. You can explore my projects and technical background on my **[Portfolio](https://kirisu111503.vercel.app/)**.
 
-> *Note on Institutional Work:* For my current university software engineering role, internal source code, proprietary schemas, credentials, and confidential specifications are kept private. Publicly, I share architectural patterns, stack capabilities, and non-confidential engineering outcomes.
-
 ## Current Focus
 
 - **Backend Systems & APIs:** Modular NestJS / Node.js architectures, RESTful services, JWT auth, and dynamic RBAC
