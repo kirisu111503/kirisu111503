@@ -2,7 +2,7 @@
   <img src="assets/starfield-banner.svg" width="100%" alt="Starfield banner" />
 
   # Christian A. Isiderio
-  **Full-Stack Software Developer | Backend Systems & Applied Computer Vision**
+  **Junior Software Developer | Backend Systems & Applied Computer Vision**
 
   <a href="https://kirisu111503.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-kirisu111503.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
   <a href="https://orcid.org/0009-0008-1709-7810"><img src="https://img.shields.io/badge/ORCID-0009--0008--1709--7810-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID"/></a>
@@ -16,7 +16,7 @@
 
 ## About Me
 
-I am a **Full-Stack Software Developer** specializing in back-end development and a Computer Science graduate from **Caraga State University** (Class of 2026). My work centers on designing relational database architectures, building secure RESTful services with Role-Based Access Control (RBAC), and automating document-processing pipelines for real operational use.
+I am a **Junior Software Developer** specializing in back-end development and a Computer Science graduate from **Caraga State University** (Class of 2026). My work centers on designing relational database architectures, building secure RESTful services with Role-Based Access Control (RBAC), and automating document-processing pipelines for real operational use.
 
 Alongside institutional software engineering, I have an academic research background in optimizing, evaluating, and auditing **Ultralytics YOLO** computer vision models under degraded visual conditions. You can explore my projects and technical background on my **[Portfolio](https://kirisu111503.vercel.app/)**.
 
