@@ -1,13 +1,35 @@
 import React from 'react';
-import { Database, Monitor, ScanText, Server, Wrench } from 'lucide-react';
+import { Database, DatabaseZap, ListChecks, Monitor, Network, ScanText, Server, Waypoints, Wrench } from 'lucide-react';
+import {
+  siDocker, siExpress, siFastapi, siGit, siGithub, siJavascript, siJsonwebtokens,
+  siLinux, siNestjs, siNodedotjs, siNuxt, siOpenai, siOpencv, siPostgresql, siPostman,
+  siPrisma, siPython, siPytorch, siReact, siTailwindcss, siTypescript, siVite, siVuedotjs, siYolo,
+} from 'simple-icons';
+import StackCarousel from './StackCarousel';
 
 const skills = [
-  [Server, 'Backend', 'TypeScript, Node.js, NestJS, Express, FastAPI, REST APIs, JWT'],
-  [Database, 'Databases', 'PostgreSQL, Prisma, SQL, schema design, data validation'],
-  [Monitor, 'Frontend', 'JavaScript, React, Vue, Nuxt, Tailwind CSS, Vite'],
-  [ScanText, 'OCR and AI', 'Python, Tesseract OCR, OpenCV, PyTorch, YOLO, OpenAI API'],
-  [Wrench, 'Developer tools', 'Git, GitHub, Postman, Docker, Linux'],
+  [Server, 'Backend', [
+    ['TypeScript', siTypescript], ['Node.js', siNodedotjs], ['NestJS', siNestjs],
+    ['Express', siExpress], ['FastAPI', siFastapi], ['REST APIs', Waypoints], ['JWT', siJsonwebtokens],
+  ]],
+  [Database, 'Databases', [
+    ['PostgreSQL', siPostgresql], ['Prisma', siPrisma], ['SQL', DatabaseZap],
+    ['schema design', Network], ['data validation', ListChecks],
+  ]],
+  [Monitor, 'Frontend', [
+    ['JavaScript', siJavascript], ['React', siReact], ['Vue', siVuedotjs],
+    ['Nuxt', siNuxt], ['Tailwind CSS', siTailwindcss], ['Vite', siVite],
+  ]],
+  [ScanText, 'OCR and AI', [
+    ['Python', siPython], ['Tesseract OCR', ScanText], ['OpenCV', siOpencv],
+    ['PyTorch', siPytorch], ['YOLO', siYolo], ['OpenAI API', siOpenai],
+  ]],
+  [Wrench, 'Developer tools', [
+    ['Git', siGit], ['GitHub', siGithub], ['Postman', siPostman], ['Docker', siDocker], ['Linux', siLinux],
+  ]],
 ];
+
+const stack = skills.flatMap(([, , tools]) => tools);
 
 export default function Skills() {
   return (
@@ -20,10 +42,11 @@ export default function Skills() {
               <Icon aria-hidden="true" size={19} className="shrink-0 text-[#d9431d] dark:text-[#ff8665]" />
               {area}
             </dt>
-            <dd className="copy px-5 py-4 sm:py-5 lg:px-7">{tools}</dd>
+            <dd className="copy px-5 py-4 sm:py-5 lg:px-7">{tools.map(([name]) => name).join(', ')}</dd>
           </div>
         ))}
       </dl>
+      <StackCarousel tools={stack} />
     </section>
   );
 }

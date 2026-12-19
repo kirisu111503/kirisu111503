@@ -6,6 +6,7 @@ const links = [
   ['projects', 'Projects'],
   ['skills', 'Skills'],
   ['timeline', 'Experience'],
+  ['academics', 'Academics'],
 ];
 
 function ThemeToggle() {
@@ -40,15 +41,22 @@ export default function Navbar() {
     const trackSection = () => {
       const current = sections.filter(section => section.getBoundingClientRect().top <= 115).pop();
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-      setActive(atEnd ? 'contact' : current?.id || 'about');
+      // On tall screens, multiple links can land at the same scroll limit.
+      if (atEnd) {
+        const target = sections.find(section => `#${section.id}` === window.location.hash);
+        setActive(target?.getBoundingClientRect().top >= 72 ? target.id : 'contact');
+      } else {
+        setActive(current?.id || 'about');
+      }
     };
     trackSection();
-    window.addEventListener('scroll', trackSection);
-    return () => window.removeEventListener('scroll', trackSection);
+    const events = ['scroll', 'hashchange', 'resize'];
+    events.forEach(event => window.addEventListener(event, trackSection));
+    return () => events.forEach(event => window.removeEventListener(event, trackSection));
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-[#111113]/95"
+    <header className="nav-glass sticky top-0 z-50"
       onKeyDown={event => {
         if (event.key === 'Escape' && open) {
           setOpen(false);
@@ -59,7 +67,7 @@ export default function Navbar() {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
-      <div className="section-shell flex h-[72px] items-center gap-3 md:gap-10">
+      <div className="section-shell flex h-[72px] items-center gap-3 md:gap-6 lg:gap-10">
         <a href="#hero" aria-label="Christian A. Isiderio home" onClick={() => setOpen(false)}
           className="mr-auto text-[1.75rem] font-extrabold tracking-[-0.075em]">
           CI<span className="text-[#fa5329]">.</span>
@@ -69,7 +77,7 @@ export default function Navbar() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="navigation" aria-label="Primary navigation"
-          className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full border-b border-zinc-200 bg-white px-5 py-3 shadow-sm dark:border-zinc-800 dark:max-md:bg-[#111113] md:static md:flex md:gap-9 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
+          className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full px-5 py-3 md:static md:flex md:gap-5 md:p-0 md:before:hidden lg:gap-9`}>
           {links.map(([id, label]) => (
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)}
               aria-current={active === id ? 'location' : undefined}

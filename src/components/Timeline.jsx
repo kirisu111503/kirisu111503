@@ -1,9 +1,10 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { BriefcaseBusiness, ChevronDown, CodeXml } from 'lucide-react';
 
 const roles = [
   {
     title: 'Junior Software Developer',
+    icon: BriefcaseBusiness,
     organization: 'University department · NDA protected',
     dates: 'Jul 2026 – Present',
     description: 'I build backend services and databases for a university department. My work includes tools that extract information from documents for staff to review.',
@@ -15,6 +16,7 @@ const roles = [
   },
   {
     title: 'Extension Services Intern',
+    icon: CodeXml,
     organization: 'Caraga State University · CCIS Extension Services',
     dates: 'Feb – Apr 2026',
     description: 'I helped organize extension program records, prepare documentation, and coordinate technical work.',
@@ -29,9 +31,10 @@ export default function Timeline() {
   return (
     <section id="timeline" className="section section-grid">
       <h2>Experience</h2>
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
-        {roles.map(role => (
-          <article key={role.title} className="py-8 first:pt-0">
+      <div>
+        {roles.map(({ icon: Icon, ...role }) => (
+          <article key={role.title} className="timeline-entry pb-9 last:pb-0">
+            <span className="timeline-marker"><Icon size={18} aria-hidden="true" /></span>
             <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
               <h3>{role.title}</h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-300">{role.dates}</p>
@@ -46,14 +49,6 @@ export default function Timeline() {
             </details>
           </article>
         ))}
-        <article className="pt-8">
-          <p className="mb-3 text-sm font-medium text-zinc-600 dark:text-zinc-300">Education</p>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
-            <h3>BS in Computer Science</h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-300">Graduated June 18, 2026</p>
-          </div>
-          <p className="copy mt-2">Caraga State University, Main Campus<br />College of Computing and Information Sciences</p>
-        </article>
       </div>
     </section>
   );
