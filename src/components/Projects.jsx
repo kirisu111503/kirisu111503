@@ -5,6 +5,7 @@ import ImagePreview from './ImagePreview';
 const projects = [
   {
     title: 'StoryLine',
+    year: '2026',
     description: 'A writing app for drafting chapters and tracing characters and places across a story timeline.',
     stack: 'React 19, Vite, Tailwind CSS, Tiptap, dnd kit, Node.js, Express, PostgreSQL, Brevo',
     demo: 'https://story-timeline-ebook.vercel.app/',
@@ -25,6 +26,7 @@ const projects = [
   },
   {
     title: 'Ping: Connection Linked',
+    year: '2026',
     description: 'A sci-fi mystery visual novel where players uncover clues through messages on a space station terminal.',
     stack: 'Python, Pygame, OpenCV, JSON, Win32 window controls',
     repository: 'https://github.com/kirisu111503/Ping-Connection-Linked',
@@ -46,6 +48,27 @@ const projects = [
       ['/ping_connection_img/ping_connection_p6.png', 'Load a saved game'],
     ],
   },
+  {
+    title: 'Cross Road',
+    year: '2024–2026',
+    description: 'A 3D browser game where players guide a slime across eight busy roads by dashing through gaps or flying over traffic.',
+    stack: 'JavaScript, React, Three.js, Vite, Service Workers',
+    repository: 'https://github.com/kirisu111503/cross_road',
+    demo: 'https://crosstheroad.vercel.app/',
+    demoLabel: 'Play Slime on Road',
+    details: [
+      'Directed and co-developed the game with a team of three.',
+      'Built keyboard and touch controls for jumping, flying, and dashing as traffic speeds up.',
+      'Added a day and night cycle, rain, and fog across city, countryside, and forest levels.',
+      'Made offline play optional so players can download the game and reopen it without an internet connection.',
+    ],
+    background: 'bg-[#e1ebf6] dark:bg-[#232f43]',
+    images: [
+      ['/cross_road_img/city.jpg', 'A slime waiting at a city crosswalk as taxis pass'],
+      ['/cross_road_img/countryside.jpg', 'Flying over trucks on a country road at sunset'],
+      ['/cross_road_img/forest.jpg', 'Headlights illuminating a forest road at night'],
+    ],
+  },
 ];
 
 function Project({ project }) {
@@ -55,7 +78,7 @@ function Project({ project }) {
   const step = delta => setIndex(previous => (previous + delta + images.length) % images.length);
 
   return (
-    <article className="min-w-0">
+    <article className="grid min-w-0 gap-4 md:last:odd:col-span-2 md:last:odd:grid-cols-2 md:last:odd:gap-7">
       <ImagePreview title={title} src={src} alt={alt} index={index} count={images.length} onStep={step}
         label={`Open ${title} screenshot`}
         className={`group relative flex aspect-[1.66] w-full items-center justify-center overflow-hidden rounded-2xl ${project.background}`}>
@@ -65,34 +88,36 @@ function Project({ project }) {
         </span>
       </ImagePreview>
 
-      <div className="mt-4 flex items-center justify-between gap-2">
-        <h3>{title}</h3>
-        <div className="-mr-2 flex items-center text-zinc-600 dark:text-zinc-300">
-          <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label={`Previous ${title} screenshot`}><ChevronLeft size={18} /></button>
-          <span className="whitespace-nowrap text-xs tabular-nums" aria-live="polite">{index + 1} / {images.length}</span>
-          <button type="button" className="icon-btn" onClick={() => step(1)} aria-label={`Next ${title} screenshot`}><ChevronRight size={18} /></button>
+      <div className="min-w-0">
+        <div className="flex items-center justify-between gap-2">
+          <h3>{title}</h3>
+          <div className="-mr-2 flex items-center text-zinc-600 dark:text-zinc-300">
+            <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label={`Previous ${title} screenshot`}><ChevronLeft size={18} /></button>
+            <span className="whitespace-nowrap text-xs tabular-nums" aria-live="polite">{index + 1} / {images.length}</span>
+            <button type="button" className="icon-btn" onClick={() => step(1)} aria-label={`Next ${title} screenshot`}><ChevronRight size={18} /></button>
+          </div>
         </div>
-      </div>
-      <p className="copy mt-1">{project.description}</p>
-      <div className="mt-2 flex flex-wrap items-center gap-x-5">
-        <a href={project.demo} className="text-link" target="_blank" rel="noreferrer">
-          {project.demoLabel} <ArrowUpRight size={16} />
-        </a>
-        {project.repository && (
-          <a href={project.repository} className="text-link" target="_blank" rel="noreferrer">Source <ArrowUpRight size={16} /></a>
-        )}
-      </div>
-      <details className="group mt-2 border-t border-zinc-200 dark:border-zinc-800">
-        <summary className="flex cursor-pointer items-center justify-between py-4 text-sm font-medium">
-          Project details <ChevronDown size={17} className="group-open:rotate-180" />
-        </summary>
-        <ul className="detail-list">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-        <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-300"><strong className="font-semibold text-zinc-900 dark:text-zinc-100">Built with</strong> {project.stack}</p>
-        <div className="mt-2 flex items-center justify-between text-sm text-zinc-600 dark:text-zinc-300">
-          <span>2026 · {project.repository ? 'Public' : 'Private'} repository</span>
-          {project.release && <a className="text-link" href={project.release} target="_blank" rel="noreferrer">Release <ArrowUpRight size={15} /></a>}
+        <p className="copy mt-1">{project.description}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5">
+          <a href={project.demo} className="text-link" target="_blank" rel="noreferrer">
+            {project.demoLabel} <ArrowUpRight size={16} />
+          </a>
+          {project.repository && (
+            <a href={project.repository} className="text-link" target="_blank" rel="noreferrer">Source <ArrowUpRight size={16} /></a>
+          )}
         </div>
-      </details>
+        <details className="group mt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <summary className="flex cursor-pointer items-center justify-between py-4 text-sm font-medium">
+            Project details <ChevronDown size={17} className="group-open:rotate-180" />
+          </summary>
+          <ul className="detail-list">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+          <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-300"><strong className="font-semibold text-zinc-900 dark:text-zinc-100">Built with</strong> {project.stack}</p>
+          <div className="mt-2 flex items-center justify-between text-sm text-zinc-600 dark:text-zinc-300">
+            <span>{project.year} · {project.repository ? 'Public' : 'Private'} repository</span>
+            {project.release && <a className="text-link" href={project.release} target="_blank" rel="noreferrer">Release <ArrowUpRight size={15} /></a>}
+          </div>
+        </details>
+      </div>
     </article>
   );
 }

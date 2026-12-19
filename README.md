@@ -67,6 +67,13 @@ Sci-fi mystery visual novel with a terminal-style interface.
 - Built a standalone interactive desktop game featuring custom terminal UI rendering, state-driven narrative logic, audio integration, and save-state persistence.
 - **Stack:** Python, Pygame.
 
+### [Cross Road](https://crosstheroad.vercel.app/)
+*Slime on Road* is a 3D browser game where players dash through gaps or fly over traffic to cross eight busy roads.
+
+- Directed and co-developed the game with a team of three. Players can use a keyboard or touchscreen to explore city, countryside, and forest levels.
+- Added changing weather, a day and night cycle, and optional offline play through a service worker.
+- **Stack:** JavaScript, React, Three.js, Vite. [Source code](https://github.com/kirisu111503/cross_road)
+
 ## Tech Stack & Tools
 
 <div align="center">
