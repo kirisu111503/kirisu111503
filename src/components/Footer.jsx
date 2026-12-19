@@ -1,50 +1,12 @@
 import React from 'react';
-import { ArrowUp, Facebook, Github, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-palette-line bg-palette-paper py-8">
-      <div className="section-shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-palette-ink">Christian A. Isiderio</p>
-          <p className="mt-1 text-xs text-palette-muted">&copy; 2026. Junior Software Developer portfolio.</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href="mailto:christian.isiderio101@gmail.com"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-palette-line bg-white text-palette-muted transition hover:text-palette-cerulean"
-            aria-label="Email Christian A. Isiderio"
-          >
-            <Mail className="h-4 w-4" />
-          </a>
-          <a
-            href="https://github.com/kirisu111503"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-palette-line bg-white text-palette-muted transition hover:text-palette-cerulean"
-            aria-label="GitHub profile"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-          <a
-            href="https://www.facebook.com/christ111503"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-palette-line bg-white text-palette-muted transition hover:text-palette-cerulean"
-            aria-label="Facebook profile"
-          >
-            <Facebook className="h-4 w-4" />
-          </a>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-palette-line bg-white text-palette-muted transition hover:text-palette-cerulean"
-            aria-label="Back to top"
-          >
-            <ArrowUp className="h-4 w-4" />
-          </button>
-        </div>
+    <footer className="section-shell">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 dark:border-zinc-800 py-6 text-sm text-zinc-600 dark:text-zinc-300">
+        <p>© {new Date().getFullYear()} Christian A. Isiderio</p>
+        <a href="#hero" className="text-link">Back to top <ArrowUp size={16} /></a>
       </div>
     </footer>
   );

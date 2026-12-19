@@ -1,139 +1,91 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-import ProfilePhoto from './ProfilePhoto';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 
-const NAV_LINKS = [
-  { name: 'About', href: '#about' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Experience', href: '#timeline' },
-  { name: 'Contact', href: '#contact' },
+const links = [
+  ['about', 'About'],
+  ['projects', 'Projects'],
+  ['skills', 'Skills'],
+  ['timeline', 'Experience'],
 ];
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+
+  function toggleTheme() {
+    const next = !dark;
+    document.documentElement.classList.toggle('dark', next);
+    setDark(next);
+    try {
+      localStorage.setItem('portfolio-theme', next ? 'dark' : 'light');
+    } catch {
+      // Keep the selection for this visit when storage is unavailable.
+    }
+  }
+
+  return (
+    <button type="button" className="icon-btn" aria-label={label} title={label} onClick={toggleTheme}>
+      {dark ? <Sun size={20} /> : <Moon size={19} />}
+    </button>
+  );
+}
+
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-
-  const scrollToSection = (event, href) => {
-    event.preventDefault();
-    const sectionId = href.slice(1);
-    const target = document.getElementById(sectionId);
-
-    setMobileOpen(false);
-    if (!target) return;
-
-    window.history.pushState(null, '', href);
-    window.setTimeout(() => {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveSection(sectionId);
-    }, 120);
-  };
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('about');
+  const toggle = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
-
-      const current = ['hero', 'about', 'projects', 'skills', 'timeline', 'contact'].find((section) => {
-        const element = document.getElementById(section);
-        if (!element) return false;
-        const rect = element.getBoundingClientRect();
-        return rect.top <= 120 && rect.bottom >= 120;
-      });
-
-      if (current) setActiveSection(current);
+    const sections = [...links.map(([id]) => id), 'contact'].map(id => document.getElementById(id));
+    const trackSection = () => {
+      const current = sections.filter(section => section.getBoundingClientRect().top <= 115).pop();
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      setActive(atEnd ? 'contact' : current?.id || 'about');
     };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    trackSection();
+    window.addEventListener('scroll', trackSection);
+    return () => window.removeEventListener('scroll', trackSection);
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition ${
-        scrolled ? 'border-palette-line bg-palette-paper/95 shadow-sm backdrop-blur' : 'border-transparent bg-palette-paper/80 backdrop-blur'
-      }`}
+    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-[#111113]/95"
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      <div className="section-shell">
-        <div className="flex h-[72px] items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <ProfilePhoto
-              buttonClassName="h-10 w-10 rounded-lg border border-palette-line"
-              imageClassName="h-full w-full object-cover"
-            />
-            <a
-              href="#hero"
-              onClick={(event) => scrollToSection(event, '#hero')}
-              className="block text-left"
-              aria-label="Christian A. Isiderio home"
-            >
-              <p className="text-sm font-semibold leading-tight text-palette-ink">Christian A. Isiderio</p>
-              <p className="text-xs leading-tight text-palette-muted">Junior Software Developer</p>
+      <div className="section-shell flex h-[72px] items-center gap-3 md:gap-10">
+        <a href="#hero" aria-label="Christian A. Isiderio home" onClick={() => setOpen(false)}
+          className="mr-auto text-[1.75rem] font-extrabold tracking-[-0.075em]">
+          CI<span className="text-[#fa5329]">.</span>
+        </a>
+        <button type="button" ref={toggle} className="icon-btn order-last -mr-2 md:hidden" onClick={() => setOpen(!open)}
+          aria-label="Toggle navigation" aria-controls="navigation" aria-expanded={open}>
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="navigation" aria-label="Primary navigation"
+          className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full border-b border-zinc-200 bg-white px-5 py-3 shadow-sm dark:border-zinc-800 dark:max-md:bg-[#111113] md:static md:flex md:gap-9 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}
+              aria-current={active === id ? 'location' : undefined}
+              className="py-3 text-[0.9375rem] font-medium text-zinc-600 transition-colors hover:text-zinc-900 aria-[current]:text-zinc-900 aria-[current]:underline aria-[current]:decoration-[#fa5329] aria-[current]:decoration-2 aria-[current]:underline-offset-8 dark:text-zinc-300 dark:hover:text-white dark:aria-[current]:text-white">
+              {label}
             </a>
-          </div>
-
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(event) => scrollToSection(event, link.href)}
-                  className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-                    isActive ? 'bg-palette-blueSoft text-palette-cerulean' : 'text-palette-muted hover:bg-white hover:text-palette-ink'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </nav>
-
-          <a href="#contact" onClick={(event) => scrollToSection(event, '#contact')} className="btn-primary hidden md:inline-flex">
-            Contact
-            <ArrowUpRight className="h-4 w-4" />
+          ))}
+        </nav>
+        <div className="flex items-center gap-3 md:gap-5">
+          <ThemeToggle />
+          <a href="#contact" onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-lg border border-zinc-300 px-4 py-2.5 text-sm font-medium hover:border-zinc-900 dark:border-zinc-600 dark:hover:border-zinc-200">
+            Contact <ArrowUpRight size={16} />
           </a>
-
-          <button
-            type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-palette-line bg-white text-palette-ink md:hidden"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-label="Toggle navigation"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-palette-line bg-palette-paper md:hidden"
-          >
-            <div className="section-shell py-3">
-              <nav className="grid gap-1" aria-label="Mobile navigation">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(event) => scrollToSection(event, link.href)}
-                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-palette-muted hover:bg-white hover:text-palette-ink"
-                  >
-                    {link.name}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

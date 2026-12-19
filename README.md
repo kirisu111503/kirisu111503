@@ -53,11 +53,13 @@ Alongside institutional software engineering, I have an academic research backgr
 
 ## Selected Projects
 
-### StoryLine
-Personal story timeline and eBook planning platform.
+### [StoryLine](https://story-timeline-ebook.vercel.app/)
+Story and eBook planner for outlining scenes, drafting chapters, and tracking characters and places.
 
-- Built interactive story-planning workflows for timeline-based writing with authentication-aware routing and structured relational storage.
-- **Stack:** React, Vite, Tailwind CSS, Node.js, Express, PostgreSQL (deployed on Vercel & Render).
+- Built a drag-and-drop timeline that shows each scene on the timelines of tagged characters and places.
+- Added a rich-text chapter editor with @mentions, focus mode, word counts, and local draft recovery. Writers can switch between light, dark, and system themes.
+- Implemented cookie-based sessions, email verification, deadline reminders, and account deletion with password and email confirmation.
+- **Stack:** React 19, Vite, Tailwind CSS, Tiptap, dnd kit, Node.js, Express, PostgreSQL, Brevo. Hosted on Vercel and Render.
 
 ### Ping: Connection Linked
 Sci-fi mystery visual novel with a terminal-style interface.

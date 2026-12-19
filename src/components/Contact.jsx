@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Facebook, Github, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Facebook, Github, Send } from 'lucide-react';
 
 const EMAIL = 'christian.isiderio101@gmail.com';
 
@@ -10,7 +10,7 @@ export default function Contact() {
     subject: 'Software development opportunity',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState('');
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -24,6 +24,7 @@ export default function Contact() {
     );
     const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
+    let sent = false;
     if (web3formsKey) {
       try {
         const response = await fetch('https://api.web3forms.com/submit', {
@@ -42,17 +43,16 @@ export default function Contact() {
           }),
         });
         const result = await response.json();
-        if (!result.success) window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+        sent = response.ok && result.success;
       } catch {
-        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+        // Fall back to the visitor's email app if the form service is offline.
       }
-    } else {
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     }
 
-    setSubmitted(true);
+    if (!sent) window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setSubmitted(sent ? 'sent' : 'prepared');
     setIsSubmitting(false);
-    setFormData({
+    if (sent) setFormData({
       name: '',
       email: '',
       subject: 'Software development opportunity',
@@ -67,150 +67,63 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20">
-      <div className="section-shell">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div>
-            <p className="section-kicker">Contact</p>
-            <h2 className="section-title mt-3">Let us talk about the work.</h2>
-            <p className="section-copy mt-4">
-              I am open to junior software development roles, collaborative software projects, and
-              practical systems work involving web apps, backend workflows, or document automation.
-            </p>
-
-            <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-3">
-                <Mail className="mt-1 h-5 w-5 text-palette-cerulean" />
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-palette-ink">Email</p>
-                  <div className="mt-1 flex items-center gap-2">
-                    <a href={`mailto:${EMAIL}`} className="break-all text-sm text-palette-muted hover:text-palette-cerulean">
-                      {EMAIL}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={copyEmail}
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-palette-line bg-palette-paper text-palette-muted transition hover:text-palette-cerulean"
-                      aria-label="Copy email address"
-                    >
-                      {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-5 w-5 text-palette-cerulean" />
-                <div>
-                  <p className="text-sm font-semibold text-palette-ink">Location</p>
-                  <p className="mt-1 text-sm text-palette-muted">Philippines</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Github className="mt-1 h-5 w-5 text-palette-cerulean" />
-                <div>
-                  <p className="text-sm font-semibold text-palette-ink">GitHub</p>
-                  <a
-                    href="https://github.com/kirisu111503"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-1 inline-block text-sm text-palette-muted hover:text-palette-cerulean"
-                  >
-                    github.com/kirisu111503
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Facebook className="mt-1 h-5 w-5 text-palette-cerulean" />
-                <div>
-                  <p className="text-sm font-semibold text-palette-ink">Facebook</p>
-                  <a
-                    href="https://www.facebook.com/christ111503"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-1 inline-block text-sm text-palette-muted hover:text-palette-cerulean"
-                  >
-                    facebook.com/christ111503
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="panel p-6 sm:p-8">
-            {submitted ? (
-              <div className="py-8 text-center">
-                <Check className="mx-auto h-10 w-10 text-palette-cerulean" />
-                <h3 className="mt-4 text-xl font-semibold text-palette-ink">Message prepared</h3>
-                <p className="section-copy mx-auto mt-2 max-w-md">
-                  Thanks for reaching out. If your email app opened, you can send the prepared message there.
-                </p>
-                <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary mt-6">
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="text-sm font-semibold text-palette-ink">Name</span>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(event) => setFormData({ ...formData, name: event.target.value })}
-                      className="mt-2 w-full rounded-lg border border-palette-line bg-palette-paper px-3.5 py-3 text-sm text-palette-ink transition focus:border-palette-cerulean focus:bg-white"
-                      placeholder="Your name"
-                    />
-                  </label>
-
-                  <label className="block">
-                    <span className="text-sm font-semibold text-palette-ink">Email</span>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(event) => setFormData({ ...formData, email: event.target.value })}
-                      className="mt-2 w-full rounded-lg border border-palette-line bg-palette-paper px-3.5 py-3 text-sm text-palette-ink transition focus:border-palette-cerulean focus:bg-white"
-                      placeholder="you@example.com"
-                    />
-                  </label>
-                </div>
-
-                <label className="block">
-                  <span className="text-sm font-semibold text-palette-ink">Subject</span>
-                  <input
-                    type="text"
-                    required
-                    value={formData.subject}
-                    onChange={(event) => setFormData({ ...formData, subject: event.target.value })}
-                    className="mt-2 w-full rounded-lg border border-palette-line bg-palette-paper px-3.5 py-3 text-sm text-palette-ink transition focus:border-palette-cerulean focus:bg-white"
-                  />
-                </label>
-
-                <label className="block">
-                  <span className="text-sm font-semibold text-palette-ink">Message</span>
-                  <textarea
-                    required
-                    rows="6"
-                    value={formData.message}
-                    onChange={(event) => setFormData({ ...formData, message: event.target.value })}
-                    className="mt-2 w-full resize-none rounded-lg border border-palette-line bg-palette-paper px-3.5 py-3 text-sm text-palette-ink transition focus:border-palette-cerulean focus:bg-white"
-                    placeholder="Write a short note about the role, project, or question."
-                  />
-                </label>
-
-                <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
-                  {isSubmitting ? 'Preparing message...' : 'Send Message'}
-                  <Send className="h-4 w-4" />
-                </button>
-              </form>
-            )}
-          </div>
+    <section id="contact" className="section grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div>
+        <h2>Get in touch</h2>
+        <p className="copy mt-4 max-w-sm">
+          I’m open to junior software development roles and collaborative projects.
+        </p>
+        <div className="mt-5 flex items-center gap-1">
+          <a href={`mailto:${EMAIL}`} className="break-words text-[0.9375rem] font-medium underline decoration-zinc-300 dark:decoration-zinc-600 underline-offset-4 hover:decoration-[#fa5329]">
+            {EMAIL}
+          </a>
+          <button type="button" className="icon-btn" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'}>
+            {copied ? <Check size={17} /> : <Copy size={17} />}
+          </button>
+        </div>
+        <div className="flex gap-6">
+          <a href="https://github.com/kirisu111503" target="_blank" rel="noreferrer" className="text-link">
+            <Github size={17} /> GitHub <ArrowUpRight size={15} />
+          </a>
+          <a href="https://www.facebook.com/christ111503" target="_blank" rel="noreferrer" className="text-link">
+            <Facebook size={17} /> Facebook <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
+
+      {submitted ? (
+        <div role="status" className="space-y-3">
+          <h3>{submitted === 'sent' ? 'Message sent' : 'Finish in your email app'}</h3>
+          <p className="copy">
+            {submitted === 'sent' ? 'Thanks for getting in touch.' : 'Send the draft in your email app. If it didn’t open, you can copy your message from the form.'}
+          </p>
+          <button type="button" onClick={() => setSubmitted('')} className="text-link">
+            {submitted === 'sent' ? 'Send another message' : 'Back to form'}
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="grid gap-5 text-sm font-medium sm:grid-cols-2">
+          <label>Name
+            <input required autoComplete="name" className="field" value={formData.name}
+              onChange={event => setFormData({ ...formData, name: event.target.value })} />
+          </label>
+          <label>Email
+            <input required type="email" autoComplete="email" className="field" value={formData.email}
+              onChange={event => setFormData({ ...formData, email: event.target.value })} />
+          </label>
+          <label className="sm:col-span-2">Subject
+            <input required className="field" value={formData.subject}
+              onChange={event => setFormData({ ...formData, subject: event.target.value })} />
+          </label>
+          <label className="sm:col-span-2">Message
+            <textarea required rows={4} className="field resize-y" value={formData.message}
+              onChange={event => setFormData({ ...formData, message: event.target.value })} />
+          </label>
+          <button type="submit" disabled={isSubmitting} className="btn-primary justify-self-start sm:col-span-2">
+            {isSubmitting ? 'Preparing message…' : 'Send message'} <Send size={16} />
+          </button>
+        </form>
+      )}
     </section>
   );
 }
